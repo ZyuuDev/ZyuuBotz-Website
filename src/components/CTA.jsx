@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import styles from '../styles/CTA.module.css';
 
-function CTA() {
+function CTA({ onCobaGratis }) {
   const { scrollToSection } = useSmoothScroll();
 
   return (
@@ -21,14 +21,13 @@ function CTA() {
           </p>
 
           <div className={styles.buttons}>
-            <a
-              href="https://zyuudev.my.id"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={onCobaGratis}
               className={styles.btnPrimary}
             >
               🚀 Coba Sekarang
-            </a>
+            </button>
             <button
               onClick={() => scrollToSection('harga')}
               className={styles.btnOutline}

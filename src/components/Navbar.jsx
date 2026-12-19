@@ -14,7 +14,7 @@ const menuItems = [
   { label: 'Kontak', href: 'kontak' }
 ];
 
-function Navbar() {
+function Navbar({ user, onOpenAuth, onOpenDashboard, onLogout }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -75,14 +75,44 @@ function Navbar() {
 
         {/* Actions */}
         <div className={styles.navActions}>
-          <a
-            href="https://zyuudev.my.id"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.btnCta}
-          >
-            Coba Gratis
-          </a>
+          {user ? (
+            <>
+              <button
+                type="button"
+                onClick={onOpenDashboard}
+                className={styles.btnCta}
+                style={{ background: 'rgba(59, 130, 246, 0.2)', border: '1px solid rgba(59, 130, 246, 0.4)', color: 'var(--text)' }}
+              >
+                Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                className={styles.btnCta}
+                style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#ef4444' }}
+              >
+                Keluar
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => onOpenAuth('login')}
+                className={styles.btnCta}
+                style={{ background: 'rgba(59, 130, 246, 0.2)', border: '1px solid rgba(59, 130, 246, 0.4)', color: 'var(--text)' }}
+              >
+                Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenAuth('register')}
+                className={styles.btnCta}
+              >
+                Coba Gratis
+              </button>
+            </>
+          )}
 
           <motion.button
             onClick={toggleTheme}
@@ -126,15 +156,45 @@ function Navbar() {
                   {item.label}
                 </button>
               ))}
-              <a
-                href="https://wa.me/6281249368080?text=Halo%20kak%20mau%20coba%20ZyuuBotz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.mobileNavLink}
-                style={{ color: 'var(--accent)', fontWeight: 600, marginTop: '0.5rem' }}
-              >
-                🚀 Coba Gratis
-              </a>
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => { setIsMobileMenuOpen(false); onOpenDashboard(); }}
+                    className={styles.mobileNavLink}
+                    style={{ color: 'var(--accent)', fontWeight: 600, textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                  >
+                    📊 Buka Dashboard
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setIsMobileMenuOpen(false); onLogout(); }}
+                    className={styles.mobileNavLink}
+                    style={{ color: '#ef4444', fontWeight: 600, textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                  >
+                    🚪 Keluar ({user.username})
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => { setIsMobileMenuOpen(false); onOpenAuth('login'); }}
+                    className={styles.mobileNavLink}
+                    style={{ textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                  >
+                    🔑 Masuk Dashboard
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setIsMobileMenuOpen(false); onOpenAuth('register'); }}
+                    className={styles.mobileNavLink}
+                    style={{ color: 'var(--accent)', fontWeight: 600, textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                  >
+                    🚀 Coba Gratis
+                  </button>
+                </>
+              )}
             </div>
           </motion.div>
         )}

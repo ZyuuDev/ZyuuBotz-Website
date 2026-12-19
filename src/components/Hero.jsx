@@ -16,7 +16,7 @@ const statsItems = [
   '99.9% Uptime'
 ];
 
-function Hero() {
+function Hero({ onCobaGratis }) {
   const { scrollToSection } = useSmoothScroll();
 
   return (
@@ -65,14 +65,13 @@ function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              <a
-                href="https://zyuudev.my.id"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={onCobaGratis}
                 className={styles.btnPrimary}
               >
                 <Rocket size={18} /> Coba Gratis Sekarang
-              </a>
+              </button>
               <button
                 onClick={() => scrollToSection('harga')}
                 className={styles.btnOutline}
